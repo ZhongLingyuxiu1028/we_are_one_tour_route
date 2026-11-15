@@ -692,8 +692,9 @@ function lyricRefFor(name) {
 }
 function lyricLinesOf(md) {
     return md.replace(/<br\s*\/?>/gi, '\n').split('\n')
-        .map(l => l.replace(/^>\s?/, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim())
-        .filter(l => l.length >= 4);
+        .map(l => l.replace(/^>\s?/, '').replace(/<[^>]+>/g, '').replace(/\*+/g, '').replace(/\s+/g, ' ').trim())
+        // 剔除致谢/来源/翻译等署名行与「Lam：」类歌手标注行，只留歌词正文
+        .filter(l => l.length >= 4 && !/(感谢|来源|翻译)/.test(l) && !/^(Lam|Sally|All)[：:]$/.test(l));
 }
 // 金句挑选：优先「副歌 hook」（歌词中重复出现的行），长度适中者优先；句式与引句都随 variant 轮换
 function lyricPick(lines, variant, name) {

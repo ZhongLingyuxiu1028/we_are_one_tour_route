@@ -34,6 +34,7 @@
 - 北京站 | 致谢名单（已更新文字版）
 - 深圳站 | 致谢名单（已更新文字版）
 - <a href="https://www.bilibili.com/video/BV1nXpH6dEHs" target="_blank" rel="noopener noreferrer">重庆站 | 致谢名单（02:47:47，感谢 BV1nXpH6dEHs@这是个水印）</a>
+- <a href="https://www.bilibili.com/video/BV1wfsL6LEF8" target="_blank" rel="noopener noreferrer">南京站 | 致谢名单（30:33，感谢 BV1wfsL6LEF8@天的尽头_）</a>
 
 ## Site Credits
 
