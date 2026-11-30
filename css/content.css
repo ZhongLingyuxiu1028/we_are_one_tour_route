@@ -197,6 +197,7 @@
 #content img { border-radius: var(--radius-s); }
 
 /* ==================== 弹窗（场次选择） ==================== */
+body.modal-open { overflow: hidden; }
 .station-overlay {
     position: fixed; inset: 0;
     background: rgba(14, 27, 38, .5);

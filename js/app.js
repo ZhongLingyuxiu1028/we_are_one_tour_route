@@ -808,6 +808,7 @@ function showStationSelector(items) {
 
     const close = () => {
         document.removeEventListener('keydown', onKey);
+        document.body.classList.remove('modal-open');
         overlay.remove();
     };
     const onKey = (e) => { if (e.key === 'Escape') close(); };
@@ -816,6 +817,7 @@ function showStationSelector(items) {
     document.addEventListener('keydown', onKey);
 
     overlay.appendChild(box);
+    document.body.classList.add('modal-open');
     document.body.appendChild(overlay);
 }
 

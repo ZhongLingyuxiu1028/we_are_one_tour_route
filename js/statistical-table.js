@@ -28,8 +28,8 @@ document.addEventListener("DOMContentLoaded", function () {
         const cards = [
             { key: 'stats.unlockCity', value: totals.city },
             { key: 'stats.unlockCount', value: totals.unlock },
-            { key: 'stats.completeCount', value: totals.complete },
-            { key: 'stats.pendingCount', value: pending }
+            { key: 'stats.card.completeCount', value: totals.complete },
+            { key: 'stats.card.pendingCount', value: pending }
         ];
 
         dashboard.innerHTML = cards.map(c => `

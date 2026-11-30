@@ -58,6 +58,8 @@
   "stats.unlockCount": "🔓 解鎖場次",
   "stats.completeCount": "✅ 完成場次（城市）",
   "stats.pendingCount": "📍 待完成場次（城市）",
+  "stats.card.completeCount": "✅ 完成場次",
+  "stats.card.pendingCount": "📍 待完成場次",
   "stats.chinaCount": "🇨🇳 中國內地以及港澳台地區",
   "stats.worldCount": "🌏️ 海外地區",
   "stats.total": "合計",

@@ -58,6 +58,8 @@
   "stats.unlockCount": "🔓 Unlocked Count",
   "stats.completeCount": "✅ Complete Count (City)",
   "stats.pendingCount": "📍 Pending Count (City)",
+  "stats.card.completeCount": "✅ Complete Count",
+  "stats.card.pendingCount": "📍 Pending Count",
   "stats.chinaCount": "🇨🇳 China",
   "stats.worldCount": "🌏️ Oversea",
   "stats.total": "Total",
