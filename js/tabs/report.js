@@ -125,6 +125,11 @@ function labelHalfPct(st) {
     return (w / 2) / 620 * 100;
 }
 const cityOf = (s) => (window.i18n.currentLang === 'en' && s.en) ? s.en : s.cn;
+// 城市聚合键：同城加场/安可场（如香港站与香港站·Encore）共享同一 cityKey，
+// 城市数、观演里程、同城全勤等统计按城市聚合，避免同城多站被重复计为一座新城
+const cityKeyOf = (s) => s.cityKey || s.key;
+// 城市短名：剥离「站」「·Encore」等站点后缀（同城站点归并后的展示/比较名，如「香港站·Encore」→「香港」）
+const cityShort = (s) => cityOf(s).replace(/站.*$/, '').trim();
 const stripParens = (s) => s.replace(/（[^）]*）|\([^)]*\)/g, '').trim();
 // 曲目身份：剥离「不含『版』字的括号后缀」（与 tools/gen-report-data.js 的 freq 口径一致）——
 // （New！🆕）首唱标记、（👩‍❤️‍💋‍👨）/（✨）舞台装饰均并入歌曲身份；含『版』后缀（生日版/熊猫版…）为独立版本
@@ -374,7 +379,7 @@ function renderSelect() {
 function refreshBar() {
     const root = document.getElementById('rpRoot');
     if (!root) return;
-    const cities = new Set(cachedData.shows.filter(s => sel.has(s.id)).map(s => s.key));
+    const cities = new Set(cachedData.shows.filter(s => sel.has(s.id)).map(cityKeyOf));
     root.querySelector('#rpCount').textContent = t('report.count', { n: sel.size, m: cities.size });
     root.querySelector('#rpGen').disabled = sel.size === 0;
     root.querySelectorAll('.rp-city').forEach(card => {
@@ -430,8 +435,10 @@ function computeReport() {
 
     const cityCount = {}, cityShows = {};
     shows.forEach(s => {
-        cityCount[s.key] = (cityCount[s.key] || 0) + 1;
-        (cityShows[s.key] = cityShows[s.key] || []).push(s);
+        // 按城市聚合（同城多站归并，如香港两站只算一座城）
+        const key = cityKeyOf(s);
+        cityCount[key] = (cityCount[key] || 0) + 1;
+        (cityShows[key] = cityShows[key] || []).push(s);
     });
     const total = cachedData.shows.filter(s => !s.noSetlist).length;
 
@@ -449,7 +456,7 @@ function computeReport() {
             }
             if (GUEST_RE.test(by)) heardInfo[id].guest = true;
             heardInfo[id].userShows += 1;
-            const cn = cityOf(s);
+            const cn = cityShort(s);
             if (heardInfo[id].userCities.indexOf(cn) < 0) heardInfo[id].userCities.push(cn);
         });
     });
@@ -551,7 +558,7 @@ function computeReport() {
     const miles = { rows: [], total: 0 };
     if (home) {
         Object.keys(cityShows).forEach(key => {
-            if (cityShows[key][0].cn.replace(/站$/, '') === home.cn) return;   // 同城不计
+            if (cityShort(cityShows[key][0]) === home.cn) return;   // 同城不计
             const coord = VENUE_COORDS[key];
             if (!coord) return;
             const oneWay = hav(home.lng, home.lat, coord[0], coord[1]);
@@ -602,7 +609,7 @@ function computeReport() {
         { emoji: '🏙️', key: 'twin', grp: 'city', on: m >= 2 },
         { emoji: '🚄', key: 'chase', grp: 'city', on: m >= 3 },
         { emoji: '🏟️', key: 'fullhouse', grp: 'city', on: Object.keys(cityShows).some(key => {
-            const all = cachedData.shows.filter(s => s.key === key);
+            const all = cachedData.shows.filter(s => cityKeyOf(s) === key);
             return all.length >= 2 && cityShows[key].length === all.length;
         }) },
         { emoji: '🌏', key: 'world', grp: 'city', on: hasOversea },

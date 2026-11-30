@@ -12,6 +12,7 @@
   "map.status.pending": "⚫ Pending",
   "map.pending.noJump": "The site information is pending, please stay tuned...",
   "map.select.show": "Select a show info",
+  "map.select.hint": "Multiple shows in this city — pick one to view",
   "btn.diary": "📗 Diary",
   "btn.songlist": "🎧 Songlist",
   "btn.setlist": "🎤 Rundown",

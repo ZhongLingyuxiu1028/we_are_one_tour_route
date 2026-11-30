@@ -741,6 +741,8 @@ function hasValidDate(dateStr) {
 }
 
 function showStationSelector(items) {
+    const t = (key, fallback) => i18nInstance ? i18nInstance.t(key) : fallback;
+
     const overlay = document.createElement('div');
     overlay.className = 'station-overlay';
 
@@ -748,24 +750,70 @@ function showStationSelector(items) {
     box.className = 'station-box';
 
     const title = document.createElement('h3');
-    title.textContent = i18nInstance ? i18nInstance.t('map.select.show') : '请选择演出场次';
+    title.className = 'station-title';
+    title.textContent = t('map.select.show', '请选择演出场次');
     box.appendChild(title);
 
+    const hint = document.createElement('p');
+    hint.className = 'station-hint';
+    hint.textContent = t('map.select.hint', '该城市有多个场次，请选择要查看的一场');
+    box.appendChild(hint);
+
+    const list = document.createElement('div');
+    list.className = 'station-list';
+
     items.forEach(item => {
+        const stopNo = (String(item.name || '').match(/#(\d+)/) || [])[1];
+        const nameMain = String(item.name || '').replace(/^#\d+\s*/, '');
+
+        // 场次状态：与演出信息卡片一致
+        const dInfo = parseDate(item.date);
+        let stClass = 'tbd', stKey = 'map.status.pending';
+        if (dInfo) {
+            const today = getToday();
+            if (dInfo.endDate < today) { stClass = 'done'; stKey = 'map.status.finished'; }
+            else if (dInfo.startDate <= today && today <= dInfo.endDate) { stClass = 'doing'; stKey = 'map.status.ongoing'; }
+            else { stClass = 'todo'; stKey = 'map.status.upcoming'; }
+        }
+        const stText = t(stKey, '待定').replace(/^\P{L}+/u, '').trim();
+
+        // 日期拆分为 chip：区间「A 至 B」保留为一个，逗号分隔的逐个展示
+        const dateStr = String(item.date || '');
+        const dateChips = dateStr.includes('至')
+            ? [dateStr]
+            : dateStr.split(',').map(s => s.trim()).filter(Boolean);
+
         const btn = document.createElement('button');
-        btn.textContent = `${item.name} - ${item.date}`;
-        btn.onclick = () => {
-            document.body.removeChild(overlay);
-            showSetlistForItem(item);
-        };
-        box.appendChild(btn);
+        btn.className = 'station-option';
+        btn.innerHTML = `
+            <span class="station-no">#${stopNo || '—'}</span>
+            <span class="station-main">
+                <span class="station-name">${nameMain}</span>
+                <span class="station-venue">📍 ${item.location || ''}</span>
+                <span class="station-dates">${dateChips.map(d => `<span class="station-date-chip">${d}</span>`).join('')}</span>
+            </span>
+            <span class="station-status st-${stClass}">${stText}</span>
+        `;
+        btn.onclick = () => { close(); showSetlistForItem(item); };
+        list.appendChild(btn);
     });
 
+    box.appendChild(list);
+
     const cancelBtn = document.createElement('button');
-    cancelBtn.textContent = i18nInstance ? i18nInstance.t('btn.cancel') : '取消';
-    cancelBtn.className = 'cancel-btn';
-    cancelBtn.onclick = () => document.body.removeChild(overlay);
+    cancelBtn.textContent = t('btn.cancel', '取消');
+    cancelBtn.className = 'station-cancel';
+    cancelBtn.onclick = () => close();
     box.appendChild(cancelBtn);
+
+    const close = () => {
+        document.removeEventListener('keydown', onKey);
+        overlay.remove();
+    };
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+    document.addEventListener('keydown', onKey);
 
     overlay.appendChild(box);
     document.body.appendChild(overlay);

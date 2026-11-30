@@ -168,5 +168,15 @@
     "city": "California",
     "province": "",
     "country": "America"
+  },
+  {
+    "name": "#18 香港安歌站 Hong Kong · Encore",
+    "location": "香港体育馆",
+    "setlist-name": "hongkong_encore",
+    "date": "2027-02-20, 2027-02-21, 2027-02-25, 2027-02-26",
+    "coord": [114.181944, 22.301389],
+    "city": "香港特别行政区",
+    "province": "香港特别行政区",
+    "country": "China"
   }
 ]

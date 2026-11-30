@@ -199,41 +199,117 @@
 /* ==================== 弹窗（场次选择） ==================== */
 .station-overlay {
     position: fixed; inset: 0;
-    background: rgba(14, 27, 38, .45);
-    backdrop-filter: blur(3px);
+    background: rgba(14, 27, 38, .5);
+    backdrop-filter: blur(4px);
     display: flex; align-items: center; justify-content: center;
     z-index: 9999;
+    padding: 20px;
     animation: fadeIn .25s ease;
 }
 .station-box {
     background: var(--surface);
-    padding: 24px;
-    border-radius: var(--radius-m);
-    max-width: 600px;
-    width: 90%;
-    box-shadow: 0 12px 40px rgba(14, 27, 38, .25);
+    padding: 28px 26px 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    max-width: 460px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(14, 27, 38, .3);
     text-align: center;
+    animation: popIn .28s cubic-bezier(.34, 1.56, .64, 1);
 }
-.station-box h3 {
-    margin-top: 0; margin-bottom: 16px;
-    font-size: 1.2em; font-family: var(--serif);
-    color: var(--sky-deep);
+.station-title {
+    margin: 0 0 4px;
+    font-size: 1.25em;
+    font-family: var(--serif);
+    color: var(--ink);
 }
-.station-box button {
-    display: block;
-    margin: 8px auto;
-    padding: 9px 18px;
+.station-hint {
+    margin: 0 0 18px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+}
+.station-list { display: flex; flex-direction: column; gap: 10px; }
+.station-option {
+    display: flex; align-items: center; gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--tint-blue);
+    border: 1px solid transparent;
+    border-radius: var(--radius-m);
+    cursor: pointer;
+    text-align: left;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+}
+.station-option:hover {
+    background: #fff;
+    border-color: var(--sky);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+}
+.station-no {
+    flex-shrink: 0;
+    min-width: 40px; height: 40px;
+    display: inline-flex; align-items: center; justify-content: center;
     background: var(--sky);
     color: #fff;
-    border: none;
-    border-radius: 20px;
-    cursor: pointer;
-    font-size: 14px;
-    transition: background .2s ease;
+    border-radius: 50%;
+    font-weight: 700; font-size: 13px;
+    font-variant-numeric: tabular-nums;
 }
-.station-box button:hover { background: var(--sky-deep); }
-.station-box .cancel-btn { background: #e3ecef; color: var(--ink-2); margin-top: 12px; }
-.station-box .cancel-btn:hover { background: #d3e0e5; }
+.station-main {
+    flex: 1; min-width: 0;
+    display: flex; flex-direction: column; gap: 4px;
+}
+.station-name { font-weight: 600; font-size: 14.5px; color: var(--ink); }
+.station-venue { font-size: 12px; color: var(--ink-2); }
+.station-dates { display: flex; flex-wrap: wrap; gap: 4px; }
+.station-date-chip {
+    font-size: 11px;
+    padding: 2px 8px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--sky-deep);
+    font-variant-numeric: tabular-nums;
+}
+.station-status {
+    flex-shrink: 0;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+.station-status.st-done { background: var(--tint-green); color: var(--leaf-deep); }
+.station-status.st-doing { background: var(--tint-blue); color: var(--sky-deep); }
+.station-status.st-todo { background: var(--tint-pink); color: #C2467E; }
+.station-status.st-tbd { background: #EEF3F1; color: var(--status-tbd); }
+.station-cancel {
+    margin-top: 16px;
+    padding: 8px 24px;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    color: var(--ink-2);
+    cursor: pointer;
+    font-size: 13px;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.station-cancel:hover {
+    background: var(--tint-blue);
+    border-color: var(--sky);
+    color: var(--sky-deep);
+}
+
+@media (max-width: 480px) {
+    .station-box { padding: 22px 16px 18px; }
+    .station-option { gap: 10px; padding: 10px 12px; }
+    .station-no { min-width: 34px; height: 34px; font-size: 12px; }
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(.92) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
 
 @keyframes fadeIn {
     from { opacity: 0; }

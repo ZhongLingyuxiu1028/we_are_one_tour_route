@@ -12,6 +12,7 @@
   "map.status.pending": "⚫ 待定",
   "map.pending.noJump": "该站点信息待定，敬请期待...",
   "map.select.show": "请选择演出场次",
+  "map.select.hint": "该城市有多个场次，请选择要查看的一场",
   "btn.diary": "📗 巡演日程",
   "btn.songlist": "🎧 预习曲目",
   "btn.setlist": "🎤 演出歌单",

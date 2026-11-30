@@ -37,7 +37,8 @@ const CITY_INFO = {
     chongqing:   { no: 14, cn: '重庆站',       en: 'Chongqing',           emoji: '',   region: '重庆' },
     nanjing:     { no: 15, cn: '南京站',       en: 'Nanjing',             emoji: '',   region: '江苏' },
     lasvegas:    { no: 16, cn: '拉斯维加斯站', en: 'Las Vegas',           emoji: '',   region: '美国' },
-    california:  { no: 17, cn: '北加州站',     en: 'Northern California', emoji: '',   region: '美国' }
+    california:  { no: 17, cn: '北加州站',     en: 'Northern California', emoji: '',   region: '美国' },
+    hongkong_encore:  { no: 18, cn: '香港站·Encore',     en: 'Hong Kong · Encore', emoji: '',   region: '中国香港' }
 };
 
 // 场次主题（key = 场次 id，即 setlist 文件名 + 场次序号）
@@ -112,6 +113,11 @@ function parseSetlistFile(file) {
 }
 
 // ---- 主流程 ----
+// 同城多站点归并：同城加场/安可场的 key 不同，但统计口径上仍是同一座城市
+// （如 hongkong_encore → hongkong）。报告端的「城市数 / 里程 / 同城全勤」按 cityKey 聚合。
+const CITY_KEY_ALIAS = { hongkong_encore: 'hongkong' };
+const cityKeyOf = (key) => CITY_KEY_ALIAS[key] || key;
+
 const itinerary = JSON.parse(fs.readFileSync(ITINERARY_FILE, 'utf8'));
 const order = itinerary.map(s => s['setlist-name']);
 
@@ -130,7 +136,7 @@ for (const key of order) {
         // 未来站点：场次来自 itinerary 日期，歌单待施工
         (itin.date.split(',')).forEach((d, i) => {
             shows.push({
-                id: key + i, key, ...info, venue: itin.location,
+                id: key + i, key, ...info, cityKey: cityKeyOf(key), venue: itin.location,
                 date: d.trim().replace(/-/g, '/'),
                 theme: null, noSetlist: true, songs: []
             });
@@ -141,7 +147,7 @@ for (const key of order) {
         // 保留场内全部演出行：同一首歌在同一场可能多次出现（如开场 + 安可，安可可能有嘉宾同台），
         // 去重交给消费方（freq 按「出现的场次」计数，报告端以 Set 归并）
         shows.push({
-            id: key + i, key, ...info, venue: itin.location,
+            id: key + i, key, ...info, cityKey: cityKeyOf(key), venue: itin.location,
             date: sh.date,
             theme: THEME_MAP[key + i] || null,
             noSetlist: false,
