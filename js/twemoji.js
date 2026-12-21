@@ -2,6 +2,8 @@
 // 将页面上的 emoji 字符统一渲染为自托管 Twemoji SVG（lib/twemoji/svg/），
 // 消除不同系统 emoji 字体（Segoe / Apple / Noto）造成的显示差异。
 // 资源子集由 tools/fetch-twemoji.mjs 生成；新增含 emoji 的内容后重跑该脚本补图。
+// manifest.js（清单）+ 空闲预热：部署环境首次加载 SVG 有网络延迟，
+// 不预热会出现「原生字符 → 替换 img → SVG 到货」的可见闪烁。
 
 (function () {
     'use strict';
@@ -12,6 +14,26 @@
         ext: '.svg',
         className: 'twe'
     };
+
+    // 预热：把全部子集 SVG 提前拉进浏览器缓存（约百个文件共 100KB 级），
+    // 之后 twemoji.parse 创建的 img 直接命中缓存，切换瞬时完成
+    function warmCache() {
+        var list = window.TWEMOJI_SVGS || [];
+        for (var i = 0; i < list.length; i++) {
+            new Image().src = OPTIONS.base + OPTIONS.folder + '/' + list[i];
+        }
+    }
+
+    // 等 window load（不与地图/字体等关键资源抢带宽）再在空闲时段预热
+    function scheduleWarm() {
+        if (!window.TWEMOJI_SVGS || !window.TWEMOJI_SVGS.length) return;
+        var run = function () {
+            if (window.requestIdleCallback) window.requestIdleCallback(warmCache, { timeout: 3000 });
+            else setTimeout(warmCache, 800);
+        };
+        if (document.readyState === 'complete') run();
+        else window.addEventListener('load', run);
+    }
 
     function parse(root) {
         if (window.twemoji && root) {
@@ -24,6 +46,7 @@
 
     function init() {
         parse(document.body);
+        scheduleWarm();
 
         // 监听后续 DOM 变化：tab 异步加载内容、i18n 切换、ECharts tooltip、
         // 爱心特效等动态插入的 emoji 一并渲染

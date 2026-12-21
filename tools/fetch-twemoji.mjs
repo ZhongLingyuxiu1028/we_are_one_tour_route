@@ -129,6 +129,11 @@ catch {
     else console.log('✗ twemoji.min.js 下载失败，请检查网络后重试');
 }
 
+// ---- 3.5 生成 SVG 清单（供 js/twemoji.js 空闲时预热缓存，消除部署后的两段式渲染闪烁）----
+const svgNames = (await readdir(OUT_DIR)).filter(n => n.endsWith('.svg')).sort();
+await writeFile(join(ROOT, 'lib', 'twemoji', 'manifest.js'), `window.TWEMOJI_SVGS=${JSON.stringify(svgNames)};\n`);
+console.log(`✓ lib/twemoji/manifest.js 已生成（${svgNames.length} 个 SVG）`);
+
 // ---- 4. 报告 ----
 console.log(`\n完成：${ok} 个 SVG 就绪 → lib/twemoji/svg/`);
 if (miss.length) {
