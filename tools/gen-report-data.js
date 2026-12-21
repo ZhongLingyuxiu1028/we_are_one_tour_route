@@ -36,7 +36,7 @@ const CITY_INFO = {
     shenzhen:    { no: 13, cn: '深圳站',       en: 'Shenzhen',            emoji: '',   region: '广东' },
     chongqing:   { no: 14, cn: '重庆站',       en: 'Chongqing',           emoji: '',   region: '重庆' },
     nanjing:     { no: 15, cn: '南京站',       en: 'Nanjing',             emoji: '',   region: '江苏' },
-    lasvegas:    { no: 16, cn: '拉斯维加斯站', en: 'Las Vegas',           emoji: '',   region: '美国' },
+    lasvegas:    { no: 16, cn: '拉斯维加斯站', en: 'Las Vegas',           emoji: '🎄',   region: '美国' },
     california:  { no: 17, cn: '北加州站',     en: 'Northern California', emoji: '',   region: '美国' },
     hongkong_encore:  { no: 18, cn: '香港站·Encore',     en: 'Hong Kong · Encore', emoji: '',   region: '中国香港' }
 };
