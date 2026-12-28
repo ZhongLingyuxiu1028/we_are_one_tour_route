@@ -1,6 +1,6 @@
 # 林子祥 & 叶蒨文 ❤️ 白头到老 · We Are One
 
-> George Lam & Sally Yeh · 《白头到老 / We Are One》世界巡回演唱会 2025–2026 · 野生观察站
+> George Lam & Sally Yeh · 《白头到老 / We Are One》世界巡回演唱会 2025–2027 · 野生观察站
 
 **[在线预览](https://zhonglingyuxiu1028.github.io/we_are_one_tour_route/)** · 施工中，持续更新 \~
 
@@ -60,5 +60,5 @@
 
 * 感谢 Lam & Sally、所有工作人员，以及提供素材与帮助的热心网友们
 
-* Design By Michelle Chung © 2025-2026
+* Design By Michelle Chung © 2025-2027
 
